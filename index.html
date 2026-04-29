@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompteur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Noto Sans', sans-serif; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 1px;
+      background: #374151;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      background: white;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    #scrubber::-webkit-slider-thumb {
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.5);
+    }
+    #scrubber::-moz-range-thumb {
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.5);
+    }
+  </style>
+</head>
+<body class="bg-black text-white min-h-screen">
+  <div id="app"></div>
+  <script src="app.js"></script>
+</body>
+</html>
