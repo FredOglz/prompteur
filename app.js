@@ -85,6 +85,14 @@ function slider(id, label, min, max, step, val, disp) {
     </div>`;
 }
 
+const LOREM = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper.
+
+Aenean ultricies mi vitae est. Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra. Vestibulum erat wisi, condimentum sed, commodo vitae, ornare sit amet, wisi.`;
+
 // ─── Settings view ────────────────────────────────────────────────────────────
 
 function settingsHTML() {
@@ -95,7 +103,10 @@ function settingsHTML() {
   <div class="w-full max-w-lg space-y-8">
 
     <div>
-      <span class="block text-xs uppercase tracking-[0.2em] text-gray-600 mb-2">Texte</span>
+      <div class="flex justify-between items-baseline mb-2">
+        <span class="text-xs uppercase tracking-[0.2em] text-gray-600">Texte</span>
+        <button id="lorembtn" class="text-xs text-gray-700 hover:text-gray-400 uppercase tracking-widest transition-colors">+ Lorem</button>
+      </div>
       <textarea id="tinput"
         class="w-full h-52 bg-black border border-gray-800 p-4 text-white text-sm resize-y focus:outline-none focus:border-gray-600 font-mono leading-relaxed"
         placeholder="Collez votre texte ici…"
@@ -172,6 +183,11 @@ function render() {
   if (S.view === 'settings') {
     document.getElementById('tinput').addEventListener('input', e => {
       S.text = e.target.value;
+    });
+
+    document.getElementById('lorembtn').addEventListener('click', () => {
+      S.text = LOREM;
+      document.getElementById('tinput').value = LOREM;
     });
 
     const bind = (id, key, suffix) => {
